@@ -41,7 +41,6 @@ Declaradas em `Backend/package.json` e instaladas com `npm install`:
 | `cors` | Permite que o front chame a API de outra origem (ex.: Live Server) |
 | `bcryptjs` | Gera e confere o hash das senhas |
 | `jsonwebtoken` | Cria e valida o token de login (JWT) |
-| `multer` | Upload de arquivos (será usado no anexo de `.stl`) |
 
 O front-end **não tem dependências**: não usa frameworks nem precisa de `npm`.
 

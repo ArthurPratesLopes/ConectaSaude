@@ -7,14 +7,12 @@ const politicaCors = require('cors');
 carregadorAmbiente.config();
 
 const conectarBanco = require('./Configuracao/banco');
-const { pastaEnvios } = require('./Configuracao/envioArquivo');
 
 const aplicativo = bibliotecaExpress();
 
 aplicativo.use(politicaCors());
 aplicativo.use(bibliotecaExpress.json());
 aplicativo.use(bibliotecaExpress.static(caminhos.join(__dirname, '..', 'Front')));
-aplicativo.use('/uploads', bibliotecaExpress.static(pastaEnvios));
 
 aplicativo.use('/api/auth', require('./Rotas/autenticacao'));
 aplicativo.use('/api/laboratorios', require('./Rotas/laboratorios'));

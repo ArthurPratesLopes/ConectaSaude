@@ -1,5 +1,5 @@
 /* Conecta Saúde – estilos das interações em JavaScript:
-   tela de sucesso, visualizador 3D (.stl), estados de lista e mensagens. */
+   tela de sucesso, estados de lista e mensagens. */
 
 /* ---------- selos extras ---------- */
 .selo-registrado { background: #edf3f3; color: #3e4949; }
@@ -52,23 +52,6 @@
 }
 .cadastro-conteudo > .erro { margin: 0 0 14px; }
 .formulario-corpo .botao-envio { margin-top: 8px; }
-
-/* ---------- visualizador 3D ---------- */
-.visualizador {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 340px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #eef4f4, #dfeaea);
-  color: var(--apagado);
-  font-size: 13px;
-  text-align: center;
-}
-.visualizador canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
-.visualizador canvas:active { cursor: grabbing; }
-.visualizador-erro { padding: 0 20px; }
 
 /* ---------- tela de sucesso ---------- */
 body.sem-rolagem { overflow: hidden; }
@@ -123,8 +106,6 @@ body.sem-rolagem { overflow: hidden; }
 }
 .sucesso-texto { margin: 0 auto 4px; max-width: 440px; color: var(--apagado); }
 
-.sucesso-visualizador { height: 210px; margin-top: 20px; }
-
 .sucesso-resumo {
   display: grid;
   gap: 10px;
@@ -175,7 +156,7 @@ body.sem-rolagem { overflow: hidden; }
 }
 
 
-/* ---------- janela (modal): recusar solicitação e visualizar arquivo 3D ---------- */
+/* ---------- janela (modal): recusar solicitação ---------- */
 .modal-caixa { text-align: left; }
 .modal-largo { width: min(760px, 100%); }
 .modal-caixa h2 { padding-right: 44px; }
@@ -193,7 +174,6 @@ body.sem-rolagem { overflow: hidden; }
 }
 .botao-perigo:hover { background: var(--terra-dark); }
 .modal-dica { margin: 10px 0 0; color: var(--apagado); font-size: 12px; }
-.modal-caixa .visualizador { height: min(420px, 56vh); }
 
 /* ---------- solicitação recusada ---------- */
 .recusa-aviso {

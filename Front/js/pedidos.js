@@ -6,16 +6,11 @@
         if (!$('formulario-pedido')) return;
         $('formulario-pedido').addEventListener('submit', async (evento) => {
             evento.preventDefault();
-            const dados = new FormData();
-            ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((id) => dados.append(id, $(id).value));
-            dados.append('urgencia', document.querySelector('input[name="urgencia"]:checked').value);
-            dados.append('arquivoStl', $('arquivoStl').files[0]);
-            dados.append('fornecedorId', fornecedorId);
-            const resposta = await fetch(plataforma.ENDERECO_API + '/orders', {
-                method: 'POST',
-                headers: { Authorization: 'Bearer ' + plataforma.lerSessao().token },
-                body: dados
-            });
+            const dados = {};
+            ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((id) => dados[id] = $(id).value);
+            dados.urgencia = document.querySelector('input[name="urgencia"]:checked').value;
+            dados.fornecedorId = fornecedorId;
+            const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: JSON.stringify(dados) });
             if (!resposta.ok) return $('erro').textContent = (await resposta.json()).erro;
             evento.target.reset();
             $('erro').textContent = '';
@@ -94,10 +89,8 @@
                 'dado-prazo': plataforma.formatarData(pedido.prazo),
                 'dado-urgencia': plataforma.ROTULOS_URGENCIA[pedido.urgencia] || pedido.urgencia,
                 'dado-lab': pedido.fornecedorId ? pedido.fornecedorId.nomeInstituicao : 'Aguardando laboratório',
-                'dado-medidas': pedido.observacoesTecnicas || '—',
-                'dado-arquivo-nome': pedido.arquivoUrl.split('/').pop()
+                'dado-medidas': pedido.observacoesTecnicas || '—'
             }).forEach(([id, texto]) => { $(id).textContent = texto; });
-            $('dado-arquivo').href = plataforma.ENDERECO_API.replace('/api', '') + pedido.arquivoUrl;
         }).catch(() => { $('detalhe-titulo').textContent = 'Pedido não encontrado'; });
         iniciarConversa(id);
     }
