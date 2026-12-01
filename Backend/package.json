@@ -1,7 +1,7 @@
 {
   "scripts": {
     "start": "node servidor.js",
-    "popular-banco": "node dadosExemplo.js",
+    "popular-banco": "node seed.js",
     "test": "jest"
   },
   "dependencies": {
