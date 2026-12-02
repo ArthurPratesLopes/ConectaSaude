@@ -1,9 +1,9 @@
-const bibliotecaExpress = require('express');
+const express = require('express');
 const Usuario = require('../Modelos/usuario');
 const Impressora = require('../Modelos/impressora');
 const { exigirLogin, exigirPerfil, usuarioPublico } = require('../Intermediarios/autenticacao');
 
-const rotas = bibliotecaExpress.Router();
+const rotas = express.Router();
 rotas.use(exigirLogin);
 
 rotas.get('/', async (requisicao, resposta) => {

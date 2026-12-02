@@ -1,18 +1,18 @@
-const mangusto = require('mongoose');
-const carregadorAmbiente = require('dotenv');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
 
 const Usuario = require('./Modelos/usuario');
 const Impressora = require('./Modelos/impressora');
 const Pedido = require('./Modelos/pedido');
 const Mensagem = require('./Modelos/mensagem');
 
-carregadorAmbiente.config();
+dotenv.config();
 
 const enderecoMongo = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/printbridge';
 
 const popularBanco = async () => {
   try {
-    await mangusto.connect(enderecoMongo);
+    await mongoose.connect(enderecoMongo);
     console.log('Conectado.');
 
     await Usuario.deleteMany({});

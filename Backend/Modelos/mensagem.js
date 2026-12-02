@@ -1,13 +1,13 @@
-const mangusto = require('mongoose');
+const mongoose = require('mongoose');
 
-const esquemaMensagem = new mangusto.Schema({
+const esquemaMensagem = new mongoose.Schema({
   orderId: {
-    type: mangusto.Schema.Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: 'Pedido',
     required: true
   },
   remetenteId: {
-    type: mangusto.Schema.Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: 'Usuario',
     required: true
   },
@@ -19,4 +19,4 @@ const esquemaMensagem = new mangusto.Schema({
   timestamps: true
 });
 
-module.exports = mangusto.model('Mensagem', esquemaMensagem, 'messages');
+module.exports = mongoose.model('Mensagem', esquemaMensagem, 'messages');

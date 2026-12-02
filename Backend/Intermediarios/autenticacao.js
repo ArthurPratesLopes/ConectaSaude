@@ -1,7 +1,7 @@
-const bibliotecaJwt = require('jsonwebtoken');
+const jsonwebtoken = require('jsonwebtoken');
 
 function gerarToken(usuario) {
-  return bibliotecaJwt.sign(
+  return jsonwebtoken.sign(
     { id: usuario._id, perfil: usuario.perfil },
     process.env.JWT_SECRET,
     { expiresIn: '8h' }
@@ -32,7 +32,7 @@ function exigirLogin(requisicao, resposta, proximo) {
   if (!token) return resposta.status(401).json({ erro: 'Faça login para continuar.' });
 
   try {
-    requisicao.sessao = bibliotecaJwt.verify(token, process.env.JWT_SECRET);
+    requisicao.sessao = jsonwebtoken.verify(token, process.env.JWT_SECRET);
     proximo();
   } catch {
     resposta.status(401).json({ erro: 'Sessão expirada. Entre novamente.' });

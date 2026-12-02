@@ -1,8 +1,8 @@
-const bibliotecaExpress = require('express');
+const express = require('express');
 const Pedido = require('../Modelos/pedido');
 const { exigirLogin, exigirPerfil } = require('../Intermediarios/autenticacao');
 
-const rotas = bibliotecaExpress.Router();
+const rotas = express.Router();
 rotas.use(exigirLogin);
 
 const filtroPedidos = (requisicao) => requisicao.sessao.perfil === 'fornecedor'

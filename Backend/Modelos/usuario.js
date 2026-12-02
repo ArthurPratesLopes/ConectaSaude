@@ -1,7 +1,7 @@
-const mangusto = require('mongoose');
-const bibliotecaHash = require('bcryptjs');
+const mongoose = require('mongoose');
+const bcryptjs = require('bcryptjs');
 
-const esquemaUsuario = new mangusto.Schema({
+const esquemaUsuario = new mongoose.Schema({
   nomeInstituicao: {
     type: String,
     required: true,
@@ -49,12 +49,12 @@ const esquemaUsuario = new mangusto.Schema({
 // Antes de salvar, transforma a senha em hash (só quando ela foi criada/alterada)
 esquemaUsuario.pre('save', async function () {
   if (!this.isModified('senha')) return;
-  this.senha = await bibliotecaHash.hash(this.senha, 10);
+  this.senha = await bcryptjs.hash(this.senha, 10);
 });
 
 // Compara a senha digitada com o hash guardado
 esquemaUsuario.methods.conferirSenha = function (senhaDigitada) {
-  return bibliotecaHash.compare(senhaDigitada, this.senha);
+  return bcryptjs.compare(senhaDigitada, this.senha);
 };
 
-module.exports = mangusto.model('Usuario', esquemaUsuario, 'users');
+module.exports = mongoose.model('Usuario', esquemaUsuario, 'users');

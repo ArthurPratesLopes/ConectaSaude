@@ -1,8 +1,8 @@
-const mangusto = require('mongoose');
+const mongoose = require('mongoose');
 
-const esquemaImpressora = new mangusto.Schema({
+const esquemaImpressora = new mongoose.Schema({
   fornecedorId: {
-    type: mangusto.Schema.Types.ObjectId,
+    type: mongoose.Schema.Types.ObjectId,
     ref: 'Usuario',
     required: true
   },
@@ -39,4 +39,4 @@ const esquemaImpressora = new mangusto.Schema({
   timestamps: true
 });
 
-module.exports = mangusto.model('Impressora', esquemaImpressora, 'printers');
+module.exports = mongoose.model('Impressora', esquemaImpressora, 'printers');

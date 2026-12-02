@@ -1,18 +1,18 @@
 
-const caminhos = require('path');
-const bibliotecaExpress = require('express');
-const carregadorAmbiente = require('dotenv');
-const politicaCors = require('cors');
+const path = require('path');
+const express = require('express');
+const dotenv = require('dotenv');
+const cors = require('cors');
 
-carregadorAmbiente.config();
+dotenv.config();
 
 const conectarBanco = require('./Configuracao/banco');
 
-const aplicativo = bibliotecaExpress();
+const aplicativo = express();
 
-aplicativo.use(politicaCors());
-aplicativo.use(bibliotecaExpress.json());
-aplicativo.use(bibliotecaExpress.static(caminhos.join(__dirname, '..', 'Front')));
+aplicativo.use(cors());
+aplicativo.use(express.json());
+aplicativo.use(express.static(path.join(__dirname, '..', 'Front')));
 
 aplicativo.use('/api/auth', require('./Rotas/autenticacao'));
 aplicativo.use('/api/laboratorios', require('./Rotas/laboratorios'));

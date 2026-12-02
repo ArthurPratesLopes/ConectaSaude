@@ -1,9 +1,9 @@
-const bibliotecaExpress = require('express');
+const express = require('express');
 const Mensagem = require('../Modelos/mensagem');
 const Pedido = require('../Modelos/pedido');
 const { exigirLogin } = require('../Intermediarios/autenticacao');
 
-const rotas = bibliotecaExpress.Router();
+const rotas = express.Router();
 rotas.use(exigirLogin);
 
 async function pedidoDoUsuario(orderId, usuarioId) {
