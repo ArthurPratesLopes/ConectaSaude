@@ -23,10 +23,6 @@ const esquemaPedido = new mangusto.Schema({
     type: mangusto.Schema.Types.ObjectId,
     ref: 'Impressora'
   },
-  arquivoUrl: {
-    type: String,
-    required: true
-  },
   material: {
     type: String
   },

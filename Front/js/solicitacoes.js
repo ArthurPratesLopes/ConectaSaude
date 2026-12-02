@@ -123,10 +123,8 @@
                     'sol-urgencia': plataforma.ROTULOS_URGENCIA[pedido.urgencia] || pedido.urgencia,
                     'sol-lab': pedido.fornecedorId ? pedido.fornecedorId.nomeInstituicao : 'Aguardando aceite',
                     'sol-obs': pedido.observacoesTecnicas || '—',
-                    'arquivo-nome': pedido.arquivoUrl.split('/').pop(),
                     'conversa-sub': `${pedido.codigo} · Conversa com ${cliente}`
                 }).forEach(([chave, texto]) => { $(chave).textContent = texto; });
-                $('arquivo-baixar').href = plataforma.ENDERECO_API.replace('/api', '') + pedido.arquivoUrl;
                 $('situacao-atual').value = pedido.status;
             }).catch(() => { $('titulo-dados').textContent = 'Solicitação não encontrada'; });
         $('situacao-atual').addEventListener('change', (evento) => atualizarSituacaoPedido(id, evento.target.value).then(carregar));

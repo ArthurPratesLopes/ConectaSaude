@@ -67,7 +67,6 @@ const popularBanco = async () => {
       clienteId: clienteAACD._id,
       fornecedorId: fornecedorFabLab._id,
       impressoraId: impressora1._id,
-      arquivoUrl: '/uploads/1729512345678-protese_mao_infantil.stl',
       material: 'TPU',
       resolucaoCamada: '0.2 mm',
       quantidade: 1,

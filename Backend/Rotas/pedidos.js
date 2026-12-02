@@ -1,6 +1,5 @@
 const bibliotecaExpress = require('express');
 const Pedido = require('../Modelos/pedido');
-const { receberArquivo } = require('../Configuracao/envioArquivo');
 const { exigirLogin, exigirPerfil } = require('../Intermediarios/autenticacao');
 
 const rotas = bibliotecaExpress.Router();
@@ -46,11 +45,11 @@ rotas.patch('/:id/status', exigirPerfil('fornecedor'), async (requisicao, respos
   }
 });
 
-rotas.post('/', exigirPerfil('cliente'), receberArquivo.single('arquivoStl'), async (requisicao, resposta) => {
+rotas.post('/', exigirPerfil('cliente'), async (requisicao, resposta) => {
   try {
     const { paciente, peca, material, prazo, medidas, urgencia, fornecedorId } = requisicao.body;
-    if (!paciente || !peca || !prazo || !requisicao.file) {
-      return resposta.status(400).json({ erro: 'Preencha código do paciente, tipo de peça, prazo e anexe o arquivo .stl.' });
+    if (!paciente || !peca || !prazo) {
+      return resposta.status(400).json({ erro: 'Preencha código do paciente, tipo de peça e prazo.' });
     }
 
     const total = await Pedido.countDocuments();
@@ -60,8 +59,7 @@ rotas.post('/', exigirPerfil('cliente'), receberArquivo.single('arquivoStl'), as
       fornecedorId: fornecedorId || undefined,
       paciente, peca, prazo, urgencia,
       material: material || undefined,
-      observacoesTecnicas: medidas,
-      arquivoUrl: '/uploads/' + requisicao.file.filename
+      observacoesTecnicas: medidas
     });
     resposta.status(201).json({ sucesso: true, pedido });
   } catch (erro) {

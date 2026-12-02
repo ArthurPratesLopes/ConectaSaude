@@ -64,16 +64,11 @@
         if ($('formulario-pedido')) {
             $('formulario-pedido').addEventListener('submit', async (evento) => {
                 evento.preventDefault();
-                const dados = new FormData();
-                ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((campo) => dados.append(campo, $(campo).value));
-                dados.append('urgencia', document.querySelector('input[name="urgencia"]:checked').value);
-                dados.append('arquivoStl', $('arquivoStl').files[0]);
-                dados.append('fornecedorId', id);
-                const resposta = await fetch(plataforma.ENDERECO_API + '/orders', {
-                    method: 'POST',
-                    headers: { Authorization: 'Bearer ' + plataforma.lerSessao().token },
-                    body: dados
-                });
+                const dados = {};
+                ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((campo) => dados[campo] = $(campo).value);
+                dados.urgencia = document.querySelector('input[name="urgencia"]:checked').value;
+                dados.fornecedorId = id;
+                const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: JSON.stringify(dados) });
                 if (!resposta.ok) return $('erro').textContent = (await resposta.json()).erro;
                 location.href = 'aacd.html';
             });
