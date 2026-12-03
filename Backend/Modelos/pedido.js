@@ -23,15 +23,17 @@ const esquemaPedido = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Impressora'
   },
+  arquivoStl: {
+    nome: String,
+    caminho: String,
+    tamanho: Number,
+    tipo: String
+  },
   material: {
     type: String
   },
   resolucaoCamada: {
     type: String
-  },
-  quantidade: {
-    type: Number,
-    default: 1
   },
   observacoesTecnicas: {
     type: String

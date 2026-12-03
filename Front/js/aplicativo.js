@@ -63,9 +63,10 @@
         limparSessao,
         fetchAutenticado(caminho, opcoes = {}) {
             const sessao = lerSessao();
+            const ehFormData = opcoes.body instanceof FormData;
             return fetch(ENDERECO_API + caminho, {
                 ...opcoes,
-                headers: { 'Content-Type': 'application/json', ...(opcoes.headers || {}), Authorization: 'Bearer ' + (sessao ? sessao.token : '') }
+                headers: { ...(ehFormData ? {} : { 'Content-Type': 'application/json' }), ...(opcoes.headers || {}), Authorization: 'Bearer ' + (sessao ? sessao.token : '') }
             });
         }
     };

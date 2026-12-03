@@ -315,7 +315,6 @@ prótese) feita por uma instituição de saúde.
 | `impressoraId` | ObjectId → ref `Impressora` | opcional |
 | `material` | String | opcional |
 | `resolucaoCamada` | String | opcional |
-| `quantidade` | Number | default `1` |
 | `observacoesTecnicas` | String | opcional |
 | `status` | String enum | `'analise'` \| `'aceito'` \| `'producao'` \| `'pronto'` \| `'recusado'`, default `'analise'` |
 | `validacaoClinica` | objeto `{ aprovado: Boolean, responsavel: String, observacoes: String }` | opcional, sem validação própria |

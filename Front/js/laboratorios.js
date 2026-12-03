@@ -59,16 +59,27 @@
                 </div>
                 <span class="lab-disponibilidade${impressora.disponibilidade === 'Disponível' ? '' : ' lab-disponibilidade-parcial'}">${plataforma.escaparHtml(impressora.disponibilidade)}</span>
             </li>`).join('') || '<li>Nenhuma impressora cadastrada ainda.</li>';
+            if ($('impressora')) {
+                $('impressora').innerHTML = '<option value="">Selecione uma impressora</option>' +
+                    laboratorio.impressoras.map((impressora) =>
+                        `<option value="${impressora._id}">${plataforma.escaparHtml(impressora.marca)} ${plataforma.escaparHtml(impressora.modelo)}</option>`
+                    ).join('');
+            }
         }).catch(() => { $('titulo-lab').textContent = 'Laboratorio nao encontrado'; });
 
         if ($('formulario-pedido')) {
             $('formulario-pedido').addEventListener('submit', async (evento) => {
                 evento.preventDefault();
-                const dados = {};
-                ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((campo) => dados[campo] = $(campo).value);
-                dados.urgencia = document.querySelector('input[name="urgencia"]:checked').value;
-                dados.fornecedorId = id;
-                const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: JSON.stringify(dados) });
+                const arquivo = $('arquivo-stl').files[0];
+                if (!arquivo) return $('erro').textContent = 'Selecione o arquivo STL.';
+                if (!$('impressora').value) return $('erro').textContent = 'Selecione uma impressora deste laboratório.';
+                const dados = new FormData();
+                ['paciente', 'peca', 'material', 'prazo', 'medidas'].forEach((campo) => dados.append(campo, $(campo).value));
+                dados.append('urgencia', document.querySelector('input[name="urgencia"]:checked').value);
+                dados.append('fornecedorId', id);
+                dados.append('impressoraId', $('impressora').value);
+                dados.append('arquivoStl', arquivo);
+                const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: dados });
                 if (!resposta.ok) return $('erro').textContent = (await resposta.json()).erro;
                 location.href = 'aacd.html';
             });

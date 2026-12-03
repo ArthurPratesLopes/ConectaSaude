@@ -137,8 +137,14 @@
 
         <div class="campo-duplo">
           <div class="campo">
-            <label for="quantidade">Quantidade <em>*</em></label>
-            <input type="number" id="quantidade" min="1" max="999" step="1" value="1" inputmode="numeric">
+            <label for="impressora">Impressora do laboratório <em>*</em></label>
+            <select id="impressora">
+              <option value="">Carregando impressoras...</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="arquivo-stl">Arquivo STL <em>*</em></label>
+            <input type="file" id="arquivo-stl" accept=".stl,model/stl,application/sla">
           </div>
         </div>
 

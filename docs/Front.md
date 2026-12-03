@@ -326,8 +326,8 @@ Registra `window.ConectaSaude.laboratorios`, usado em `laboratorio_instituicao.h
 - Preenche os dados do cabeçalho (nome, cidade, "iniciais" do avatar) e a lista de
   impressoras daquele laboratório (marca, modelo, tecnologia, volume de construção,
   materiais, disponibilidade).
-- **Formulário de novo pedido** (`#formulario-pedido`): monta um objeto JSON com os
-  campos `paciente, peca, material, prazo, medidas, quantidade, urgencia` e o
+- **Formulário de novo pedido** (`#formulario-pedido`): monta um `FormData` com os
+  campos `paciente, peca, material, prazo, medidas, urgencia`, o arquivo `arquivoStl` e o
   `fornecedorId` **fixo como o `id` do laboratório da página atual** — ou seja, ao
   criar um pedido a partir da tela de detalhe de um laboratório específico, o pedido
   já nasce atribuído a esse fornecedor (diferente da criação "genérica" feita em

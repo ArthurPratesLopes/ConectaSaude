@@ -2,15 +2,30 @@
     const plataforma = window.ConectaSaude;
     const $ = plataforma.$;
 
+    async function baixarArquivoStl(id, nome) {
+        const resposta = await plataforma.fetchAutenticado('/orders/' + id + '/stl');
+        if (!resposta.ok) return;
+        const blob = await resposta.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nome;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
     function configurarFormularioPedido(fornecedorId, depois) {
         if (!$('formulario-pedido')) return;
         $('formulario-pedido').addEventListener('submit', async (evento) => {
             evento.preventDefault();
-            const dados = {};
-            ['paciente', 'peca', 'material', 'prazo', 'medidas', 'quantidade'].forEach((id) => dados[id] = $(id).value);
-            dados.urgencia = document.querySelector('input[name="urgencia"]:checked').value;
-            dados.fornecedorId = fornecedorId;
-            const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: JSON.stringify(dados) });
+            const arquivo = $('arquivo-stl').files[0];
+            if (!arquivo) return $('erro').textContent = 'Selecione o arquivo STL.';
+            const dados = new FormData();
+            ['paciente', 'peca', 'material', 'prazo', 'medidas'].forEach((id) => dados.append(id, $(id).value));
+            dados.append('urgencia', document.querySelector('input[name="urgencia"]:checked').value);
+            dados.append('fornecedorId', fornecedorId);
+            dados.append('arquivoStl', arquivo);
+            const resposta = await plataforma.fetchAutenticado('/orders', { method: 'POST', body: dados });
             if (!resposta.ok) return $('erro').textContent = (await resposta.json()).erro;
             evento.target.reset();
             $('erro').textContent = '';
@@ -85,12 +100,18 @@
                 'dado-paciente': pedido.paciente,
                 'dado-peca': pedido.peca,
                 'dado-material': pedido.material || '—',
-                'dado-quantidade': pedido.quantidade || 1,
                 'dado-prazo': plataforma.formatarData(pedido.prazo),
                 'dado-urgencia': plataforma.ROTULOS_URGENCIA[pedido.urgencia] || pedido.urgencia,
                 'dado-lab': pedido.fornecedorId ? pedido.fornecedorId.nomeInstituicao : 'Aguardando laboratório',
+                'dado-impressora': pedido.impressoraId ? `${pedido.impressoraId.marca} ${pedido.impressoraId.modelo}` : 'Não selecionada',
                 'dado-medidas': pedido.observacoesTecnicas || '—'
             }).forEach(([id, texto]) => { $(id).textContent = texto; });
+            if (pedido.arquivoStl) {
+                $('dado-arquivo-stl').innerHTML = `<button type="button" class="botao-contorno" id="baixar-arquivo-stl">${plataforma.escaparHtml(pedido.arquivoStl.nome)} — Baixar</button>`;
+                $('baixar-arquivo-stl').addEventListener('click', () => baixarArquivoStl(pedido._id, pedido.arquivoStl.nome));
+            } else {
+                $('dado-arquivo-stl').textContent = '—';
+            }
         }).catch(() => { $('detalhe-titulo').textContent = 'Pedido não encontrado'; });
         iniciarConversa(id);
     }

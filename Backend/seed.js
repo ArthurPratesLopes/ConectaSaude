@@ -69,7 +69,6 @@ const popularBanco = async () => {
       impressoraId: impressora1._id,
       material: 'TPU',
       resolucaoCamada: '0.2 mm',
-      quantidade: 1,
       observacoesTecnicas: 'Protetor palmar infantil com necessidade de alta flexibilidade.',
       status: 'analise',
       validacaoClinica: {

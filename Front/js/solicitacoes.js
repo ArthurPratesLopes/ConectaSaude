@@ -2,6 +2,18 @@
     const plataforma = window.ConectaSaude;
     const $ = plataforma.$;
     const ROTULOS_SITUACAO = { analise: 'Nova', aceito: 'Aceita', producao: 'Em produção', pronto: 'Pronta para entrega' };
+
+    async function baixarArquivoStl(id, nome) {
+        const resposta = await plataforma.fetchAutenticado('/orders/' + id + '/stl');
+        if (!resposta.ok) return;
+        const blob = await resposta.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nome;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
     async function atualizarSituacaoPedido(id, situacao) {
         try {
             const resposta = await plataforma.fetchAutenticado(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status: situacao }) });
@@ -118,13 +130,19 @@
                     'sol-inst': cliente,
                     'sol-peca': pedido.peca,
                     'sol-material': pedido.material || '—',
-                    'sol-quantidade': pedido.quantidade || 1,
                     'sol-prazo': plataforma.formatarData(pedido.prazo),
                     'sol-urgencia': plataforma.ROTULOS_URGENCIA[pedido.urgencia] || pedido.urgencia,
                     'sol-lab': pedido.fornecedorId ? pedido.fornecedorId.nomeInstituicao : 'Aguardando aceite',
+                    'sol-impressora': pedido.impressoraId ? `${pedido.impressoraId.marca} ${pedido.impressoraId.modelo}` : 'Não selecionada',
                     'sol-obs': pedido.observacoesTecnicas || '—',
                     'conversa-sub': `${pedido.codigo} · Conversa com ${cliente}`
                 }).forEach(([chave, texto]) => { $(chave).textContent = texto; });
+                if (pedido.arquivoStl) {
+                    $('sol-arquivo-stl').innerHTML = `<button type="button" class="botao-contorno" id="baixar-arquivo-stl">${plataforma.escaparHtml(pedido.arquivoStl.nome)} — Baixar</button>`;
+                    $('baixar-arquivo-stl').addEventListener('click', () => baixarArquivoStl(pedido._id, pedido.arquivoStl.nome));
+                } else {
+                    $('sol-arquivo-stl').textContent = '—';
+                }
                 $('situacao-atual').value = pedido.status;
             }).catch(() => { $('titulo-dados').textContent = 'Solicitação não encontrada'; });
         $('situacao-atual').addEventListener('change', (evento) => atualizarSituacaoPedido(id, evento.target.value).then(carregar));
